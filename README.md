@@ -21,6 +21,7 @@ The template uses Node.js 22. BrowserSync prints the local URL and rebuilds the 
 ## Build and checks
 
 ```sh
+npm audit
 npm run lint
 npm run format:check
 npm run build
