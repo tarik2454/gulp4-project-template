@@ -1,1 +1,3 @@
-console.log('file 2');
+export function logSecondFile() {
+  console.log('file 2');
+}

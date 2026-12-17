@@ -1,3 +1,5 @@
+@use '../vars';
+
 .main {
-    padding: 10rem 0 8rem $sidebar-width;
+  padding: 10rem 0 8rem vars.$sidebar-width;
 }

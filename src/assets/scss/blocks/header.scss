@@ -1,11 +1,13 @@
+@use '../vars';
+
 .header {
-    width: calc(100% - #{$sidebar-width});
-    height: 30px;
+  width: calc(100% - #{vars.$sidebar-width});
+  height: 30px;
 
-    background-color: #444;
+  background-color: #444;
 
-    position: fixed;
-    top: 0;
-    right: 0;
-    z-index: $z-index-header;
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: vars.$z-index-header;
 }

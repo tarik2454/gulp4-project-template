@@ -1,6 +1,8 @@
+@use '../vars';
+
 .sidebar {
   display: none;
-  width: $sidebar-width;
+  width: vars.$sidebar-width;
   height: 100vh;
 
   background-color: #ccc;
@@ -8,5 +10,5 @@
   position: fixed;
   top: 0;
   left: 0;
-  z-index: $z-index-sidebar;
+  z-index: vars.$z-index-sidebar;
 }
