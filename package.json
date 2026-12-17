@@ -1,7 +1,7 @@
 {
   "name": "tarik2454",
   "version": "1.0.0",
-  "description": "Static site template with Gulp, Panini, Sass, and JavaScript",
+  "description": "Static site template with Gulp, Handlebars, Sass, and JavaScript",
   "author": "tarik2454",
   "private": true,
   "engines": {
@@ -28,14 +28,22 @@
     "gh-pages": "^6.3.0",
     "globals": "^17.15.0",
     "gulp": "^5.0.1",
-    "panini": "^1.7.2",
+    "handlebars": "^4.7.10",
     "parse5": "^8.1.1",
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
     "sass": "^1.109.0",
     "sharp": "^0.35.6",
     "svgo": "^4.1.0",
-    "webpack": "^5.113.0"
+    "webpack": "^5.113.0",
+    "yaml": "^2.9.1"
+  },
+  "overrides": {
+    "svgo": {
+      ".": "$svgo",
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
   },
   "browserslist": "defaults and fully supports es6-module"
 }

@@ -1,6 +1,6 @@
 # Gulp static site template
 
-A starter for static sites with Gulp 5, Panini layouts and partials, SCSS, and JavaScript.
+A starter for static sites with Gulp 5, Handlebars layouts and partials, SCSS, and JavaScript.
 
 ## Getting started
 
@@ -13,7 +13,8 @@ npm run dev
 The template uses Node.js 22. BrowserSync prints the local URL and rebuilds the affected output as you edit files in `src/`.
 
 - Add a page as an HTML file in `src/` and give it `layout: default` in the YAML front matter.
-- Put shared markup in `src/layouts/` and `src/partials/`.
+- Put shared Handlebars markup in `src/layouts/` and `src/partials/`. Layouts use `{{> body }}` for the page content.
+- Add CommonJS helpers in `src/helpers/` and shared YAML, JSON, or CommonJS data in `src/data/`.
 - Start styles in `src/assets/scss/style.scss` and import JavaScript modules from `src/assets/js/app.js`.
 - Put images and fonts in `src/assets/images/` and `src/assets/fonts/`.
 

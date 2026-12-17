@@ -6,12 +6,12 @@ import autoprefixer from 'autoprefixer';
 import browserSync from 'browser-sync';
 import cssnano from 'cssnano';
 import gulp from 'gulp';
-import panini from 'panini';
 import postcss from 'postcss';
 import { compileAsync } from 'sass';
 import sharp from 'sharp';
 import { optimize } from 'svgo';
 import webpack from 'webpack';
+import { createPageRenderer } from './render-html.mjs';
 
 const { src, dest, parallel, series, watch } = gulp;
 const source = 'src';
@@ -26,17 +26,24 @@ export function clean() {
   return rm(output, { recursive: true, force: true });
 }
 
-export function html() {
-  panini.refresh();
+export async function html() {
+  const renderPage = await createPageRenderer(source);
 
   return pipeline(
     src(`${source}/*.html`, { base: source }),
-    panini({
-      root: source,
-      layouts: `${source}/layouts`,
-      partials: `${source}/partials`,
-      helpers: `${source}/helpers`,
-      data: `${source}/data`,
+    new Transform({
+      objectMode: true,
+      transform(file, _encoding, done) {
+        try {
+          file.contents = Buffer.from(
+            renderPage(file.path, file.contents.toString('utf8')),
+          );
+        } catch (error) {
+          done(error);
+          return;
+        }
+        done(null, file);
+      },
     }),
     dest(output),
   );
@@ -196,7 +203,7 @@ const devJs = () => bundleScripts(true);
 
 function watchFiles(done) {
   watch(
-    [`${source}/**/*.html`, `${source}/{helpers,data}/**/*`],
+    [`${source}/**/*.{html,hbs,handlebars}`, `${source}/{helpers,data}/**/*`],
     reloadAfter(html),
   );
   watch(`${source}/assets/scss/**/*.scss`, reloadAfter(devCss));
